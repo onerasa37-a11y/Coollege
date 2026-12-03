@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<title>Эстафета памяти — Учителя Победы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&subset=cyrillic&display=swap" rel="stylesheet">
+<script>
+/* режим для слабых устройств: без blur и тяжёлых анимаций */
+(function(){var n=navigator,l=(n.deviceMemory&&n.deviceMemory<=4)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||matchMedia('(prefers-reduced-motion: reduce)').matches;if(l)document.documentElement.className='lite'})();
+</script>
+<style>
+:root{--ink:#070b18;--amber:#ffb454;--blue:#5b8cff;--ivory:#f5efe6;--red:#e8606c;--ok:#5fd6a0;--g:rgba(255,255,255,.09);--gb:rgba(255,255,255,.2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html,body{height:100%}
+body{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--ink);color:var(--ivory);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:-1;background:linear-gradient(160deg,#0b1230,#070b18 60%)}
+.bg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(40px);opacity:.5;will-change:transform;animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:radial-gradient(circle,#ff9b3d55,transparent 65%);left:-25vmax;top:-20vmax}
+.bg i:nth-child(2){background:radial-gradient(circle,#4a6dff55,transparent 65%);right:-30vmax;bottom:-25vmax;animation-duration:28s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate3d(8vmax,6vmax,0) scale(1.15)}}
+.lite .bg i{animation:none;filter:none}
+.wrap{max-width:520px;margin:0 auto;min-height:100%;padding:max(18px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+/* жидкое стекло */
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid var(--gb);border-radius:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),0 14px 36px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
+.lite .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(30,38,70,.92)}
+.glass::after{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,#fff9,transparent);pointer-events:none}
+.pad{padding:22px}
+h1{font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+h2{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+p{line-height:1.55;color:#d9d3c9}
+small,.mut{color:#a9b0c6;font-size:13px}
+.btn{appearance:none;border:0;font:inherit;font-weight:700;font-size:16px;color:#2a1700;background:linear-gradient(180deg,#ffd089,var(--amber));padding:15px 22px;border-radius:18px;width:100%;cursor:pointer;box-shadow:inset 0 1px 0 #fff8,0 8px 24px rgba(255,180,84,.3);transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--g);color:var(--ivory);box-shadow:inset 0 1px 0 #fff3;border:1px solid var(--gb)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+input{width:100%;font:inherit;font-size:17px;color:var(--ivory);background:rgba(0,0,0,.3);border:1px solid var(--gb);border-radius:16px;padding:14px 16px;margin:14px 0}
+input::placeholder{color:#8a92ab}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.bar{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--amber),#ffe1a6);transition:transform .5s cubic-bezier(.3,1.3,.5,1);transform-origin:left}
+.back{background:none;border:0;color:var(--ivory);font-size:22px;cursor:pointer;padding:2px 6px}
+/* пламя */
+.flame{width:110px;height:140px;margin:0 auto;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 0 22px #ffa53a99)}
+.flame svg{width:100%;height:100%;animation:fl 1.6s ease-in-out infinite;transform-origin:50% 100%}
+.lite .flame{filter:none}
+@keyframes fl{0%,100%{transform:scale(1,1) rotate(-1.5deg)}50%{transform:scale(.96,1.05) rotate(1.5deg)}}
+/* станции */
+.st{display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;transition:transform .15s}
+.st:active{transform:scale(.98)}
+.st.lock{opacity:.45;pointer-events:none}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.1);flex:none}
+.st h2{font-size:18px}
+.stars{margin-left:auto;font-size:18px;letter-spacing:2px;color:var(--amber);white-space:nowrap}
+/* ответы */
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:600;font-size:16px;color:var(--ivory);background:var(--g);border:1px solid var(--gb);border-radius:18px;padding:15px 16px;margin-top:10px;cursor:pointer;transition:transform .15s,background .25s,border-color .25s}
+.opt:active{transform:scale(.98)}
+.opt.ok{background:rgba(95,214,160,.25);border-color:var(--ok)}
+.opt.no{background:rgba(232,96,108,.25);border-color:var(--red);animation:shake .35s}
+.opt.sel{border-color:var(--amber);background:rgba(255,180,84,.2)}
+.opt.done{opacity:.35;pointer-events:none;border-color:var(--ok)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sheet{animation:up .35s cubic-bezier(.2,1,.3,1)}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols .opt{margin-top:0;font-size:14px;padding:13px 12px}
+.slots{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.slot{height:48px;border-radius:14px;border:1px dashed var(--gb);display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:15px;color:#8a92ab}
+.slot.f{border-style:solid;border-color:var(--ok);background:rgba(95,214,160,.14);color:var(--ivory);animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+.slot em{margin-left:auto;font-style:normal;color:var(--amber)}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.pill{display:inline-block;padding:6px 12px;border-radius:99px;background:rgba(255,180,84,.16);color:var(--amber);font-weight:700;font-size:13px}
+.big{font-size:56px;font-weight:800;letter-spacing:-.04em;color:var(--amber);line-height:1}
+/* переходы экранов */
+.s-enter-active,.s-leave-active{transition:opacity .28s,transform .28s}
+.s-enter-from{opacity:0;transform:translateX(24px)}
+.s-leave-to{opacity:0;transform:translateX(-24px)}
+canvas.cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[v-cloak]{display:none}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i></div>
+<canvas class="cf" id="cf"></canvas>
+
+<div id="app" class="wrap" v-cloak>
+<transition name="s" mode="out-in">
+
+<!-- ГЛАВНАЯ -->
+<div v-if="scr==='home'" key="home" class="glass pad" style="margin:auto 0;text-align:center">
+  <div class="flame" :style="{transform:'scale(.55)'}"><svg viewBox="0 0 100 130"><use href="#fl"/></svg></div>
+  <h1 style="margin-top:10px">Эстафета памяти</h1>
+  <p style="margin-top:10px">Три станции — о колледже, его директорах и учителях-фронтовиках. Отвечайте верно, чтобы разжечь пламя и получить именное удостоверение.</p>
+  <input v-model.trim="name" maxlength="24" placeholder="Ваше имя" aria-label="Ваше имя" @keyup.enter="start">
+  <button class="btn" :disabled="!name" @click="start">Начать путь</button>
+  <small style="display:block;margin-top:14px">Музей «Учителя Победы» · Сибайский педагогический колледж</small>
+</div>
+
+<!-- КАРТА -->
+<div v-else-if="scr==='map'" key="map" style="display:flex;flex-direction:column;gap:14px">
+  <div class="glass pad" style="text-align:center">
+    <div class="flame" :style="{transform:'scale('+(.4+.6*flame)+')'}"><svg viewBox="0 0 100 130"><use href="#fl"/></svg></div>
+    <h2 style="margin-top:8px">{{name}}, пламя горит на {{Math.round(flame*100)}}%</h2>
+    <small>Пройдите все станции — и получите удостоверение</small>
+  </div>
+  <button v-for="(s,i) in stations" :key="s.id" class="glass st" :class="{lock:i>doneCount}" @click="go(s.id)">
+    <span class="ic">{{s.ic}}</span>
+    <span><h2>{{s.t}}</h2><small>{{s.d}}</small></span>
+    <span class="stars" v-if="res[s.id]!==undefined">{{'★'.repeat(stars(res[s.id]))}}{{'☆'.repeat(3-stars(res[s.id]))}}</span>
+  </button>
+  <button class="btn" v-if="doneCount===3" @click="finish">Получить удостоверение</button>
+</div>
+
+<!-- ВИКТОРИНА -->
+<div v-else-if="scr==='quiz'" key="quiz" style="display:flex;flex-direction:column;gap:14px">
+  <div class="glass top"><button class="back" @click="scr='map'" aria-label="Назад">‹</button><div class="bar"><b :style="{transform:'scaleX('+(qi+(lock?1:0))/Q.length+')'}"></b></div><span class="pill">{{qi+1}}/{{Q.length}}</span></div>
+  <div class="glass pad" :key="qi">
+    <h2>{{Q[qi].q}}</h2>
+    <button v-for="(o,i) in Q[qi].o" :key="i" class="opt" :class="cls(i)" @click="pick(i)">{{o}}</button>
+    <div v-if="lock" class="sheet" style="margin-top:16px"><p>{{Q[qi].n}}</p>
+      <button class="btn" style="margin-top:14px" @click="next">{{qi<Q.length-1?'Дальше':'Завершить'}}</button></div>
+  </div>
+</div>
+
+<!-- ХРОНОЛОГИЯ -->
+<div v-else-if="scr==='order'" key="order" style="display:flex;flex-direction:column;gap:14px">
+  <div class="glass top"><button class="back" @click="scr='map'" aria-label="Назад">‹</button><h2 style="font-size:17px">Кто руководил колледжем?</h2></div>
+  <div class="glass pad">
+    <p style="margin-bottom:12px">Нажимайте на имена по порядку — от первого директора к более поздним.</p>
+    <div class="slots"><div v-for="(d,i) in dirs" :key="i" class="slot" :class="{f:i<step}">
+      <template v-if="i<step">{{sorted[i].n}}<em>{{sorted[i].y}}</em></template><template v-else>{{i+1}}</template></div></div>
+    <button v-for="d in pool" :key="d.n" class="opt" :class="{no:bad===d.n}" @click="tapOrder(d)">{{d.n}}</button>
+  </div>
+</div>
+
+<!-- ПАРЫ -->
+<div v-else-if="scr==='match'" key="match" style="display:flex;flex-direction:column;gap:14px">
+  <div class="glass top"><button class="back" @click="scr='map'" aria-label="Назад">‹</button><h2 style="font-size:17px">Кто есть кто</h2><span class="pill" style="margin-left:auto">{{pairsDone.length}}/{{P.length}}</span></div>
+  <div class="glass pad">
+    <p style="margin-bottom:12px">Выберите героя, затем — его судьбу.</p>
+    <div class="cols">
+      <div><button v-for="p in P" :key="p.n" class="opt" style="margin-bottom:10px" :class="{sel:selL===p.n,done:pairsDone.includes(p.n)}" @click="selL=p.n">{{p.n}}</button></div>
+      <div><button v-for="r in R" :key="r.r" class="opt" style="margin-bottom:10px" :class="{no:bad===r.r,done:pairsDone.includes(r.n)}" @click="tapMatch(r)">{{r.r}}</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ФИНАЛ -->
+<div v-else key="end" class="glass pad" style="text-align:center;margin:auto 0">
+  <div class="flame"><svg viewBox="0 0 100 130"><use href="#fl"/></svg></div>
+  <span class="pill" style="margin-top:12px">{{rank}}</span>
+  <h1 style="margin:12px 0 6px">{{name}}</h1>
+  <div class="big">{{total}}<span style="font-size:22px;color:#a9b0c6"> / {{max}}</span></div>
+  <p style="margin:12px 0 18px">Вы сохранили память о педагогах, которые защищали Родину. Скачайте удостоверение и поделитесь им.</p>
+  <button class="btn" @click="cert">Скачать удостоверение</button>
+  <button class="btn ghost" style="margin-top:10px" @click="again">Пройти заново</button>
+</div>
+
+</transition>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="g1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".6" stop-color="#ffb454"/><stop offset="1" stop-color="#fff1c9"/></linearGradient>
+<g id="fl"><path d="M50 4C58 34 90 54 90 88a40 40 0 0 1-80 0C10 66 26 52 34 34c4 12 8 16 12 16C42 34 44 18 50 4Z" fill="url(#g1)"/><path d="M50 70c10 12 20 18 20 32a20 20 0 0 1-40 0c0-12 10-18 20-32Z" fill="#fff6dd" opacity=".85"/></g></defs></svg>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+<script>
+const {createApp,ref,reactive,computed}=Vue;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* Все факты взяты с сайта музея */
+const Q=[
+{q:'В каком году основан колледж?',o:['1945','1963','1972','1998'],a:1,n:'Сибайский педагогический колледж основан в 1963 году.'},
+{q:'Чьё имя носит колледж?',o:['Х.Х. Хамитова','Т.М. Вагапова','Б.М. Мамбеткулова','И.И. Рысбаева'],a:2,n:'Бадри Мужавирович Мамбеткулов — первый директор, участник ВОВ.'},
+{q:'Каким подразделением командовал Б.М. Мамбеткулов?',o:['Эскадроном 112-й Башкирской кавалерийской дивизии','Танковой ротой','Сапёрным взводом','Полком связи'],a:0,n:'Он командовал эскадроном 112-й Башкирской кавалерийской дивизии.'},
+{q:'Какого звания был удостоен Мамбеткулов?',o:['Народный учитель СССР','Заслуженный учитель РСФСР и БАССР','Герой Труда','Заслуженный артист'],a:1,n:'Заслуженный учитель РСФСР и БАССР.'},
+{q:'Кто руководил колледжем в 2003–2017 годах?',o:['Зайтуна Рахметовна Янбекова','Тагир Махмутович Вагапов','Ильдар Салихьянович Хамитов','Фаниль Рамазанович Ирмаков'],a:0,n:'З.Р. Янбекова развивала IT в учебном процессе и международное сотрудничество.'}];
+const D=[{n:'Б.М. Мамбеткулов',y:'1963'},{n:'Х.Х. Хамитов',y:'1972'},{n:'Т.М. Вагапов',y:'1998'},{n:'З.Р. Янбекова',y:'2003'},{n:'И.И. Рысбаев',y:'2021'}];
+const P=[{n:'В.И. Базаров',r:'Учитель русского языка и литературы'},{n:'Х.З. Артыкаев',r:'Лейтенант, танкист'},{n:'М.Н. Биишева',r:'Связистка, учитель начальных классов'},{n:'С.В. Биккулов',r:'Сапёр, директор школы № 8'},{n:'Б.М. Мамбеткулов',r:'Командир эскадрона, первый директор'}];
+const stars=s=>s>=5?3:s>=3?2:1;
+
+createApp({setup(){
+  let saved={};try{saved=JSON.parse(localStorage.getItem('estafeta')||'{}')}catch(e){}
+  const name=ref(saved.name||''),scr=ref('home'),res=reactive(saved.res||{});
+  const stations=[{id:'quiz',ic:'🏫',t:'Колледж',d:'Викторина · 5 вопросов'},{id:'order',ic:'📜',t:'Директора',d:'Расставьте по порядку'},{id:'match',ic:'🎖️',t:'Фронтовики',d:'Найдите пары'}];
+  const save=()=>{try{localStorage.setItem('estafeta',JSON.stringify({name:name.value,res:{...res}}))}catch(e){}};
+  const doneCount=computed(()=>Object.keys(res).length);
+  const total=computed(()=>Object.values(res).reduce((a,b)=>a+b,0));
+  const max=15,flame=computed(()=>total.value/max);
+  const rank=computed(()=>total.value>=13?'Хранитель памяти':total.value>=9?'Знаток истории':'Юный следопыт');
+  const start=()=>{if(!name.value)return;save();scr.value='map'};
+  const done=(id,s)=>{res[id]=Math.max(0,Math.min(5,s));save();scr.value='map'};
+  /* викторина */
+  const qi=ref(0),picked=ref(-1),lock=ref(false),qs=ref(0);
+  const pick=i=>{if(lock.value)return;picked.value=i;lock.value=true;if(i===Q[qi.value].a)qs.value++;vib(i===Q[qi.value].a?15:[30,40,30])};
+  const cls=i=>lock.value?(i===Q[qi.value].a?'ok':i===picked.value?'no':''):'';
+  const next=()=>{if(qi.value<Q.length-1){qi.value++;picked.value=-1;lock.value=false}else done('quiz',qs.value)};
+  /* хронология */
+  const sorted=D,dirs=D,step=ref(0),pool=ref([]),bad=ref(''),miss=ref(0);
+  const tapOrder=d=>{if(d===sorted[step.value]){step.value++;pool.value=pool.value.filter(x=>x!==d);vib(15);if(step.value===sorted.length)setTimeout(()=>done('order',5-miss.value),700)}else{miss.value++;bad.value=d.n;vib([30,40,30]);setTimeout(()=>bad.value='',400)}};
+  /* пары */
+  const R=ref([]),selL=ref(''),pairsDone=ref([]),mm=ref(0);
+  const tapMatch=r=>{if(!selL.value)return;if(r.n===selL.value){pairsDone.value.push(r.n);selL.value='';vib(15);if(pairsDone.value.length===P.length)setTimeout(()=>done('match',5-mm.value),700)}else{mm.value++;bad.value=r.r;vib([30,40,30]);setTimeout(()=>bad.value='',400)}};
+  const go=id=>{
+    if(id==='quiz'){qi.value=0;picked.value=-1;lock.value=false;qs.value=0}
+    if(id==='order'){step.value=0;miss.value=0;pool.value=shuf(D)}
+    if(id==='match'){R.value=shuf(P.map(p=>({n:p.n,r:p.r})));selL.value='';pairsDone.value=[];mm.value=0}
+    scr.value=id};
+  const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+  /* конфетти */
+  const confetti=()=>{if(document.documentElement.classList.contains('lite'))return;const c=document.getElementById('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+    const ps=Array.from({length:40},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*3,s:4+Math.random()*5,c:['#ffb454','#fff1c9','#5b8cff','#e8606c'][Math.random()*4|0]}));let t=0;
+    (function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.y/30);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s)});if(++t<150)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()};
+  const finish=()=>{scr.value='end';setTimeout(confetti,350)};
+  const again=()=>{Object.keys(res).forEach(k=>delete res[k]);save();scr.value='map'};
+  /* удостоверение в PNG */
+  const cert=async()=>{try{await document.fonts.load('700 40px "Open Sans"')}catch(e){}
+    const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),F='"Open Sans",sans-serif';
+    let g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#101a45');g.addColorStop(1,'#070b18');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+    g=x.createRadialGradient(540,520,10,540,520,520);g.addColorStop(0,'rgba(255,170,70,.45)');g.addColorStop(1,'rgba(255,170,70,0)');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+    x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=2;x.beginPath();x.roundRect(50,50,980,1250,60);x.stroke();
+    x.save();x.translate(400,230);x.scale(2.8,2.8);x.fillStyle='#ffb454';x.fill(new Path2D('M50 4C58 34 90 54 90 88a40 40 0 0 1-80 0C10 66 26 52 34 34c4 12 8 16 12 16C42 34 44 18 50 4Z'));x.fillStyle='#fff6dd';x.fill(new Path2D('M50 70c10 12 20 18 20 32a20 20 0 0 1-40 0c0-12 10-18 20-32Z'));x.restore();
+    x.textAlign='center';x.fillStyle='#a9b0c6';x.font='600 34px '+F;x.fillText('УДОСТОВЕРЕНИЕ',540,720);
+    x.fillStyle='#ffb454';x.font='800 78px '+F;x.fillText(rank.value,540,810);
+    x.fillStyle='#f5efe6';x.font='700 64px '+F;x.fillText(name.value,540,930,880);
+    x.fillStyle='#d9d3c9';x.font='400 34px '+F;x.fillText('прошёл(ла) «Эстафету памяти» и набрал(а)',540,1010);
+    x.fillStyle='#ffb454';x.font='800 70px '+F;x.fillText(total.value+' из '+max,540,1100);
+    x.fillStyle='#a9b0c6';x.font='400 28px '+F;x.fillText('Музей «Учителя Победы» · Сибайский педагогический колледж',540,1200,900);x.fillText(new Date().toLocaleDateString('ru-RU'),540,1245);
+    c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='udostoverenie-pamyati.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)})};
+  return{name,scr,res,stations,doneCount,total,max,flame,rank,start,go,finish,again,cert,stars,Q,qi,lock,pick,cls,next,sorted,dirs,step,pool,bad,tapOrder,P,R,selL,pairsDone,tapMatch}
+}}).mount('#app');
+</script>
+</body>
+</html>
